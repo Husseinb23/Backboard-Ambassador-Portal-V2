@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Reference images (23)</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #F8F5F0; color: #101010; }
+  header { padding: 32px 40px 16px; border-bottom: 1px solid #ddd; }
+  h1 { margin: 0; font-size: 28px; }
+  p { margin: 6px 0 0; color: #555; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 24px; padding: 32px 40px; }
+  figure { margin: 0; background: #fff; border: 1px solid #e3e0da; }
+  figure a { display: block; }
+  img { width: 100%; display: block; background: #eee; min-height: 120px; }
+  figcaption { padding: 10px 12px; font-size: 13px; display: flex; justify-content: space-between; }
+  figcaption a { color: #0085FF; text-decoration: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Your reference images (23)</h1>
+  <p>The screenshots and ad you attached in the first message. Click an image to open it at full size.</p>
+</header>
+<div class="grid" id="grid"></div>
+<script>
+  const base = "file:///C:/Users/husse/AppData/Roaming/Backboard%20Studio/agentSessionData/ba0d28a6-21f2-4dcb-8bd6-132c473f8d69/attachments/";
+  const files = [
+    ["9dc55a95-fd36-4d2f-9c1b-98da847105ea", "Pasted Image.png"],
+    ["68bd2b97-16cb-4777-9227-d5be0b69d5fd", "Pasted Image 2.png"],
+    ["6c4cbf74-399b-4725-81ec-3a2955251417", "Pasted Image 3.png"],
+    ["be8d6ada-fdfd-4e7a-9604-6082aa9b4561", "Pasted Image 4.png"],
+    ["af73ee35-2589-4ddb-97af-a10ea52de989", "Pasted Image 5.png"],
+    ["5969b76a-aeb3-4558-a094-9eaa25e474ce", "Pasted Image 6.png"],
+    ["95c832df-9b76-49e4-9545-0a620559e853", "Pasted Image 7.png"],
+    ["642163ee-58b9-4f71-be25-d671d357c1b1", "Pasted Image 8.png"],
+    ["4c194394-121c-45e1-b712-3d3f28a08919", "Pasted Image 9.png"],
+    ["c80d1135-ba8d-438c-bf0c-a1fef6026903", "Pasted Image 10.png"],
+    ["6ab5782c-66ac-4ad0-8685-e6c1e988a622", "Pasted Image 11.png"],
+    ["6295d109-a878-411a-a06f-6a0a4b2be124", "Pasted Image 12.png"],
+    ["b0a7d8b4-09c2-489e-aa90-95a8c37476b1", "Pasted Image 13.png"],
+    ["8870a44d-dacd-4649-88e4-612dd544278c", "Pasted Image 14.png"],
+    ["f18df307-3ee3-472c-9b83-46b56757404f", "Pasted Image 15.png"],
+    ["d231751e-d8fa-418d-ad92-e29e91cd52ee", "Pasted Image 16.png"],
+    ["9efc1086-5b88-48fc-9707-c72aac3e533f", "Pasted Image 17.png"],
+    ["5d98f26e-aa0a-4242-972f-619191aeb5f8", "Pasted Image 18.png"],
+    ["62c42daa-6a18-45b5-862b-6192057f3b5f", "Pasted Image 19.png"],
+    ["0e99aa59-4d21-4633-9428-28a3675b055c", "Pasted Image 20.png"],
+    ["3c9a7647-1cf5-4e7e-9350-2d3d17f25162", "Pasted Image 21.png"],
+    ["72a8565d-18d8-4ed8-b871-25544344ba07", "Pasted Image 22.png"],
+    ["b1513811-327f-4dac-977b-48b4e09c4652", "Pasted Image 23.png"]
+  ];
+  const grid = document.getElementById("grid");
+  files.forEach(([dir, name], i) => {
+    const url = base + dir + "/" + encodeURIComponent(name);
+    const local = "../reference-images/" + String(i + 1).padStart(2, "0") + ".png";
+    const fig = document.createElement("figure");
+    fig.innerHTML =
+      '<a href="' + url + '" target="_blank"><img loading="lazy" alt="Reference image ' + (i + 1) + '"></a>' +
+      '<figcaption><span>#' + (i + 1) + ' — ' + name + '</span><a href="' + url + '" target="_blank">Open</a></figcaption>';
+    const img = fig.querySelector("img");
+    // Prefer a copy inside the project (trusted folder); fall back to the original upload.
+    img.src = local;
+    img.onerror = () => { img.onerror = null; img.src = url; };
+    grid.appendChild(fig);
+  });
+</script>
+</body>
+</html>

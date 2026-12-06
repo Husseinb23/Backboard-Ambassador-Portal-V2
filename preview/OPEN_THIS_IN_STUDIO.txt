@@ -1,0 +1,5 @@
+Open preview.html in the Backboard preview panel:
+
+file:///C:/Users/husse/Backboard/preview/preview.html
+
+Use the Theme menu to switch themes and the sidebar to navigate pages.
