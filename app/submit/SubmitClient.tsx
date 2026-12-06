@@ -24,7 +24,7 @@ export default function SubmitClient({ activities, submissions, spendable, initi
       <div className="tabs" role="tablist">
         {CATEGORIES.map((c) => (
           <button key={c} role="tab" aria-selected={c === cat} className={`btn ${c === cat ? "on" : ""}`}
-            onClick={() => { setCat(c); setActId(activities.find((a) => a.category === c)?.id); }}>{c}</button>
+            onClick={() => { setCat(c); setActId(activities.find((a) => a.category === c)?.id ?? ""); }}>{c}</button>
         ))}
       </div>
       <div className="grid-cards">
